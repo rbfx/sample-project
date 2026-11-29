@@ -68,7 +68,7 @@ if (WEB)
                      "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/CoreData.pak"
         RELATIVE_DIR "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
         OUTPUT       "Resources.js"
-        INSTALL_TO   "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}"
+        INSTALL_TO   "bin/$<CONFIG>"
     )
     web_link_resources(${CMAKE_PROJECT_NAME} Resources.js)
     target_link_libraries(${CMAKE_PROJECT_NAME} PRIVATE "--shell-file ${Urho3D_PACKAGE_ROOT}/bin/shell.html")
@@ -94,4 +94,12 @@ foreach (TARGET
             BUNDLE DESTINATION bin/$<CONFIG>)
     endif ()
 endforeach ()
+if (WEB)
+    install(FILES
+        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/${CMAKE_PROJECT_NAME}.js"
+        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/${CMAKE_PROJECT_NAME}.wasm"
+        "${CMAKE_RUNTIME_OUTPUT_DIRECTORY}/${CMAKE_PROJECT_NAME}.worker.js"
+        DESTINATION bin/$<CONFIG>
+        OPTIONAL)
+endif ()
 install(DIRECTORY "${CMAKE_SOURCE_DIR}/Project/" DESTINATION share/${CMAKE_PROJECT_NAME})
